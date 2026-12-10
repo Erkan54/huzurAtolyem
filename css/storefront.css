@@ -3,7 +3,7 @@
     --shop-ink: #302c27;
     --shop-green: #344d3c;
     --shop-line: #e7e4df;
-    --navbar-height: 168px;
+    --navbar-height: 132px;
     --font-body: 'Raleway', Arial, sans-serif;
 }
 body { background: #fff; color: var(--shop-ink); }
@@ -16,7 +16,6 @@ button { cursor: pointer; }
 html { scroll-padding-top: calc(var(--navbar-height) + 16px); }
 .reveal { opacity: 1; transform: none; }
 .store-header { position: sticky; top: 0; z-index: 1000; background: #fff; border-bottom: 1px solid var(--shop-line); }
-.store-announcement { background: var(--shop-green); color: #fff; text-align: center; padding: 7px 16px; font-size: .8125rem; letter-spacing: .4px; }
 .store-header .navbar, .store-header .navbar.scrolled { position: static; height: 82px; max-width: 1380px; margin: auto; padding: 0 5%; background: #fff; box-shadow: none; border: 0; backdrop-filter: none; gap: 28px; }
 .store-header .logo { font-size: 1.7rem; white-space: nowrap; }
 .store-header .logo span { color: #73634f; font-size: .625rem; letter-spacing: 2.3px; }
@@ -167,9 +166,8 @@ body:has(.store-cart-dialog[open]) { overflow: hidden; }
     .collection, .catalog-container { padding-left: 4%; padding-right: 4%; }
 }
 @media (max-width: 768px) {
-    :root { --navbar-height: 183px; }
+    :root { --navbar-height: 143px; }
     body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
-    .store-announcement { font-size: .75rem; padding: 5px 12px; }
     .store-header .navbar { height: auto; min-height: 93px; display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 8px 16px; }
     .store-header .logo-wrapper { gap: 8px; }
     .store-header .logo { font-size: 1.35rem; }
