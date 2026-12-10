@@ -37,6 +37,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/storefront.css">
 
     <!-- Firebase SDK for Realtime Cloud Database -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -45,29 +46,32 @@
 <body class="product-detail-page dynamic-product-page">
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <a href="index.html" class="logo-wrapper">
-            <img src="favicon.png" alt="Huzur Atölyem Logo" class="logo-img">
-            <div class="logo">
-                Huzur Atölyem
-                <span>El Emeği Rattan</span>
+    <header class="store-header">
+        <div class="store-announcement">El emeğiyle üretildi, eviniz için özenle seçildi.</div>
+        <nav class="navbar" aria-label="Ana gezinme">
+            <a href="index.html" class="logo-wrapper">
+                <img src="favicon.png" alt="" class="logo-img" width="46" height="46">
+                <div class="logo">Huzur Atölyem<span>El Emeği Rattan</span></div>
+            </a>
+            <form class="store-search" action="urunler.html" role="search">
+                <input type="search" name="q" aria-label="Mağazada ürün ara" placeholder="Eviniz için ne arıyorsunuz?">
+                <button type="submit" aria-label="Ürün ara"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+            </form>
+            <div class="store-header-actions">
+                <a class="store-help" href="https://wa.me/905337009454" target="_blank" rel="noopener noreferrer">Sipariş desteği</a>
+                <button type="button" class="store-cart-button" data-open-cart aria-haspopup="dialog" aria-controls="storeCartDialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l2 14H4L6 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="store-cart-label">Sepetim</span><span class="cart-count" data-cart-count>0</span></button>
             </div>
-        </a>
-        
-        <div class="nav-links">
-            <a href="index.html">Ana Sayfa</a>
-            <a href="urunler.html">Koleksiyon</a>
-            <a href="biz-kimiz.html">Biz Kimiz?</a>
-            <a href="index.html#sss">SSS</a>
-            <a href="#iletisim" class="btn-contact">İletişime Geç</a>
-        </div>
-
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
+        </nav>
+        <nav class="store-categories" aria-label="Ürün kategorileri">
+            <div class="store-categories-inner">
+                <a href="urunler.html" >Tüm Ürünler</a>
+                <a href="urunler.html?cat=duvar-susu">Duvar Süsleri</a>
+                <a href="urunler.html?cat=aksesuar-toka">Rattan Aksesuar</a>
+                <a href="urunler.html?cat=tablo-sanat">Tablo &amp; Sanat</a>
+                <a href="biz-kimiz.html" class="store-about ">Atölyemiz</a>
+            </div>
+        </nav>
+    </header>
 
     <!-- Main Content -->
     <main class="product-detail-main">
@@ -222,6 +226,7 @@
 
     <!-- Scripts -->
     <script src="js/main.js"></script>
+    <script src="js/storefront.js"></script>
     <script>
         // Dynamic Universal Product Page Handler
         document.addEventListener('DOMContentLoaded', () => {

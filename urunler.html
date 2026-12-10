@@ -34,6 +34,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/storefront.css">
 
     <!-- Firebase JS SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -42,35 +43,38 @@
 <body class="catalog-page">
 
     <!-- Navigation -->
-    <nav class="navbar">
-        <a href="index.html" class="logo-wrapper">
-            <img src="favicon.png" alt="Huzur Atölyem Logo" class="logo-img">
-            <div class="logo">
-                Huzur Atölyem
-                <span>El Emeği Rattan</span>
+    <header class="store-header">
+        <div class="store-announcement">El emeğiyle üretildi, eviniz için özenle seçildi.</div>
+        <nav class="navbar" aria-label="Ana gezinme">
+            <a href="index.html" class="logo-wrapper">
+                <img src="favicon.png" alt="" class="logo-img" width="46" height="46">
+                <div class="logo">Huzur Atölyem<span>El Emeği Rattan</span></div>
+            </a>
+            <form class="store-search" action="urunler.html" role="search">
+                <input type="search" name="q" aria-label="Mağazada ürün ara" placeholder="Eviniz için ne arıyorsunuz?">
+                <button type="submit" aria-label="Ürün ara"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+            </form>
+            <div class="store-header-actions">
+                <a class="store-help" href="https://wa.me/905337009454" target="_blank" rel="noopener noreferrer">Sipariş desteği</a>
+                <button type="button" class="store-cart-button" data-open-cart aria-haspopup="dialog" aria-controls="storeCartDialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l2 14H4L6 7Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="store-cart-label">Sepetim</span><span class="cart-count" data-cart-count>0</span></button>
             </div>
-        </a>
-        
-        <div class="nav-links">
-            <a href="index.html">Ana Sayfa</a>
-            <a href="urunler.html" class="active-nav">Koleksiyon</a>
-            <a href="biz-kimiz.html">Biz Kimiz?</a>
-            <a href="#sss">SSS</a>
-            <a href="#iletisim" class="btn-contact">İletişime Geç</a>
-        </div>
-
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </nav>
+        </nav>
+        <nav class="store-categories" aria-label="Ürün kategorileri">
+            <div class="store-categories-inner">
+                <a href="urunler.html" class="active-nav">Tüm Ürünler</a>
+                <a href="urunler.html?cat=duvar-susu">Duvar Süsleri</a>
+                <a href="urunler.html?cat=aksesuar-toka">Rattan Aksesuar</a>
+                <a href="urunler.html?cat=tablo-sanat">Tablo &amp; Sanat</a>
+                <a href="biz-kimiz.html" class="store-about ">Atölyemiz</a>
+            </div>
+        </nav>
+    </header>
 
     <!-- Page Header Banner -->
     <header class="page-header catalog-header">
         <div class="page-header-content reveal">
-            <span class="section-subtitle">Sakarya El Emeği Koleksiyonu</span>
-            <h1 class="page-title">Rattan & Bohem <em>Tüm Ürünlerimiz</em></h1>
+            <span class="section-subtitle">Huzur Atölyem / Mağaza</span>
+            <h1 class="page-title">Eviniz için <em>özenle ürettik.</em></h1>
             <div class="divider"></div>
             <p class="page-desc">
                 Evinize sıcaklık katan %100 doğal el yapımı rattan duvar süsleri, bohem saç aksesuarları ve özel sanat tablolarımızın tamamını keşfedin.
@@ -86,7 +90,7 @@
             <div class="catalog-controls-card reveal">
                 <div class="search-box-wrap">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                    <input type="text" id="catalogSearchInput" placeholder="Koleksiyonda ara (Örn: Duvar süsü, toka, 25 cm, bohem)...">
+                    <input type="search" id="catalogSearchInput" aria-label="Ürünleri filtrele" placeholder="Ürün adı, kategori veya ölçü ara…">
                 </div>
 
                 <!-- AhenkWeb Style Category Tabs -->
@@ -112,7 +116,8 @@
 
             <!-- Product Count & Current Filter Indicator -->
             <div class="catalog-status-bar">
-                <span id="catalogCountText">Toplam <strong>6</strong> el emeği ürün listeleniyor</span>
+                <span id="catalogCountText" aria-live="polite">6 ürün</span>
+                <label class="shop-sort"><span>Sırala:</span><select id="productSort" aria-label="Ürünleri sırala"><option value="featured">Önerilen sıralama</option><option value="price-asc">Fiyat: Düşükten yükseğe</option><option value="price-desc">Fiyat: Yüksekten düşüğe</option><option value="name">Ürün adı: A–Z</option></select></label>
             </div>
 
             <!-- Products Grid -->
@@ -143,52 +148,17 @@
     <section id="sss" class="faq-section">
         <div class="section-header reveal">
             <span class="section-subtitle">Merak Edilenler</span>
-            <h2 class="section-title">Bohem & Rattan Dekorasyon Rehberi</h2>
+            <h2 class="section-title">Alışveriş öncesi merak edilenler</h2>
             <div class="divider"></div>
         </div>
 
-        <div class="faq-container reveal">
-            <div class="faq-item active">
-                <button class="faq-question">
-                    <span>Bohem dekorasyonda rattan duvar süsü nasıl kullanılır?</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                <div class="faq-answer">
-                    <p>Rattan duvar süsleri salonlarda konsol veya TV ünitesi üzerinde, yatak odalarında başlık üzerinde ve koridorlarda tek başına veya 20 cm, 25 cm ve 38 cm gibi farklı ebatlarla üçlü galeri düzeninde asılarak sıcak bir bohem atmosfer yaratır.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">
-                    <span>El yapımı rattan süs ve aksesuarların bakımı nasıl yapılır?</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                <div class="faq-answer">
-                    <p>%100 doğal bitkisel rattan liflerinden üretilen ürünlerimiz hafif nemli veya kuru bir mikrofiber bezle tozu alınarak çok uzun yıllar ilk günkü formunu ve doğallığını korur. Kimyasal deterjan kullanılmamalıdır.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">
-                    <span>Özel ölçü veya farklı modelde rattan süs siparişi verebilir miyim?</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                <div class="faq-answer">
-                    <p>Evet! Sakarya atölyemizde kişiye özel ebat, renk veya model talepleriniz doğrultusunda özel el örgüsü rattan süs ve dekorasyon ürünleri hazırlıyoruz. WhatsApp hattımızdan fotoğraf gönderip anında teklif alabilirsiniz.</p>
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question">
-                    <span>Rattan saç tokası saçları çeker veya yıpratır mı?</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </button>
-                <div class="faq-answer">
-                    <p>Hayır. Doğal rattan lifleri hafif ve pürüzsüz yapısıyla saç tellerini kırmaz, çekmez ve elektriklenme yapmaz. Gün boyu hafifliğiyle saçınızda yokmuş gibi rahat bir şıklık sunar.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <div class="faq-container">
+<div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" aria-controls="shopFaq0"><span>Nasıl sipariş verebilirim?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="faq-answer" id="shopFaq0"><p>Fiyatı belirtilen ürünleri sepetinize ekleyin, adetlerini seçin ve “WhatsApp ile sipariş talebi gönder” düğmesine dokunun. Fiyatı belirtilmeyen tasarımlar için ürün kartındaki “Fiyat al” bağlantısını kullanabilirsiniz. Siparişinizin stok, teslimat ve ödeme bilgilerini atölyemizle görüşerek netleştirebilirsiniz.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" aria-controls="shopFaq1"><span>Kargo ücreti ve teslimat süresini nasıl öğrenebilirim?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="faq-answer" id="shopFaq1"><p>Kargo ücreti ve hazırlık süresi; seçtiğiniz ürüne, sipariş adedine ve teslimat adresine göre netleştirilir. Sipariş talebinizi WhatsApp üzerinden ilettiğinizde güncel kargo, teslimat ve ödeme bilgilerini sizinle paylaşırız.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" aria-controls="shopFaq2"><span>Özel ölçü veya farklı modelde sipariş verebilir miyim?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="faq-answer" id="shopFaq2"><p>Evet. İstediğiniz ölçü, renk veya modeli WhatsApp üzerinden bize iletebilirsiniz. Tasarım detaylarını, hazırlanma süresini ve fiyatını birlikte netleştirerek size özel bir çalışma hazırlayabiliriz.</p></div></div>
+<div class="faq-item"><button type="button" class="faq-question" aria-expanded="false" aria-controls="shopFaq3"><span>El yapımı ürünlerin bakımı nasıl yapılır?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="faq-answer" id="shopFaq3"><p>Doğal rattan ürünlerin tozunu kuru veya hafif nemli, yumuşak bir bezle alabilirsiniz. Uzun süre suyla temas ettirmeyin. Ürününüzün malzemesine özel bakım önerileri için atölyemize danışabilirsiniz.</p></div></div>
+</div>
+        </section>
 
     <!-- Footer -->
     <footer id="iletisim">
@@ -223,5 +193,6 @@
 
     <!-- Core Scripts -->
     <script src="js/main.js"></script>
+    <script src="js/storefront.js"></script>
 </body>
 </html>

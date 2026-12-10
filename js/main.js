@@ -489,6 +489,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const catalogCountText = document.getElementById('catalogCountText');
     const catalogEmptyState = document.getElementById('catalogEmptyState');
     const catalogSearchInput = document.getElementById('catalogSearchInput');
+    const productSort = document.getElementById('productSort');
+    const staticRelatedGrid = document.querySelector('.related-products-section .collection-grid:not(#dynRelatedGrid)');
 
     let currentCategoryFilter = 'all';
     let currentSearchTerm = '';
@@ -497,44 +499,51 @@ document.addEventListener('DOMContentLoaded', () => {
         const card = document.createElement('div');
         card.className = `product-card reveal stagger-${(index % 3) + 1} active`;
         card.setAttribute('data-category', prod.category || 'duvar-susu');
-
-        const badgeHtml = prod.badge ? `<span class="product-badge ${prod.badgeClass || ''}">${prod.badge}</span>` : '';
-        const isPriceAsk = !prod.price || prod.price.toLowerCase().includes('sor') || prod.price.toLowerCase().includes('fiyat');
+        const safe = window.HuzurStore.escapeHTML;
+        const badgeHtml = prod.badge ? `<span class="product-badge ${safe(prod.badgeClass || '')}">${safe(prod.badge)}</span>` : '';
+        const amount = window.HuzurStore.priceValue(prod.price);
+        const isPriceAsk = amount === null;
         const priceHtml = isPriceAsk 
-            ? `<span class="price-ask">${prod.price || 'Fiyat Sorunuz'}</span>` 
-            : `<span class="product-price">${prod.price}</span>`;
+            ? `<span class="price-ask">Fiyat için iletişime geçin</span>`
+            : `<span class="product-price">${window.HuzurStore.money.format(amount)}</span>`;
 
         const waMessage = encodeURIComponent(`Merhaba, ${prod.title} ${!isPriceAsk ? `(${prod.price})` : ''} hakkında bilgi ve sipariş detaylarını almak istiyorum.`);
-        const detailLink = prod.pageUrl || `urun.html?id=${prod.id}`;
+        const detailLink = safe(prod.pageUrl || `urun.html?id=${encodeURIComponent(prod.id)}`);
 
         card.innerHTML = `
             ${badgeHtml}
-            <a href="${detailLink}" class="product-image-wrap" title="${prod.title} İncele">
-                <img src="${prod.image}" alt="${prod.alt || prod.title}" loading="lazy">
+            <a href="${detailLink}" class="product-image-wrap" title="${safe(prod.title)} İncele">
+                <img src="${safe(prod.image)}" alt="${safe(prod.alt || prod.title)}" loading="lazy" width="480" height="480">
                 <div class="product-image-overlay">
                     <span class="btn-overlay-inspect">Detaylı İncele</span>
                 </div>
             </a>
             <div class="product-info">
                 <div>
-                    <h3 class="product-title"><a href="${detailLink}">${prod.title}</a></h3>
-                    <p class="product-desc">${prod.desc || ''}</p>
+                    <span class="product-category-label">${safe(prod.categoryName || 'El emeği tasarım')}</span>
+                    <h3 class="product-title"><a href="${detailLink}">${safe(prod.title)}</a></h3>
                 </div>
                 <div>
                     <div class="product-price-tag">
                         ${priceHtml}
                     </div>
                     <div class="card-btn-group">
-                        <a href="${detailLink}" class="btn-detail">İncele</a>
-                        <a href="https://wa.me/905337009454?text=${waMessage}" target="_blank" class="btn-whatsapp">
-                            <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                            Sipariş
-                        </a>
+                        ${isPriceAsk ? `<a href="https://wa.me/905337009454?text=${waMessage}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" aria-label="${safe(prod.title)} için fiyat al">Fiyat al</a>` : `<button type="button" class="btn-add-cart" data-add-cart="${safe(prod.id)}" aria-label="${safe(prod.title)} ürününü sepete ekle">${window.HuzurStore.icon('bag')}<span>Sepete ekle</span></button>`}
                     </div>
+                    <a href="${detailLink}" class="card-detail-link" aria-label="${safe(prod.title)} detaylarını incele">Ürünü incele</a>
                 </div>
             </div>
         `;
         return card;
+    };
+
+    const renderStaticRelatedProducts = () => {
+        if (!staticRelatedGrid) return;
+        const currentPage = window.location.pathname.split('/').pop();
+        staticRelatedGrid.replaceChildren(...getStoredProducts()
+            .filter(product => product.active !== false && product.pageUrl !== currentPage)
+            .slice(0, 4)
+            .map(createProductCard));
     };
 
     const renderProductsToContainer = (container, category = 'all', searchQuery = '') => {
@@ -543,11 +552,23 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const filtered = allProducts.filter(p => {
             const matchesCat = (category === 'all' || p.category === category);
-            const matchesSearch = !searchQuery || 
-                p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                (p.desc && p.desc.toLowerCase().includes(searchQuery.toLowerCase())) ||
-                (p.categoryName && p.categoryName.toLowerCase().includes(searchQuery.toLowerCase()));
-            return matchesCat && matchesSearch;
+            const normalize = value => String(value || '').toLocaleLowerCase('tr-TR');
+            const matchesSearch = !searchQuery ||
+                [p.title, p.desc, p.categoryName].some(value => normalize(value).includes(normalize(searchQuery)));
+            return p.active !== false && matchesCat && matchesSearch;
+        });
+
+        const sort = productSort ? productSort.value : 'featured';
+        filtered.sort((a, b) => {
+            if (sort === 'name') return a.title.localeCompare(b.title, 'tr');
+            if (sort === 'price-asc' || sort === 'price-desc') {
+                const first = window.HuzurStore.priceValue(a.price);
+                const second = window.HuzurStore.priceValue(b.price);
+                if (first === null) return second === null ? 0 : 1;
+                if (second === null) return -1;
+                return sort === 'price-asc' ? first - second : second - first;
+            }
+            return (a.order ?? 99) - (b.order ?? 99);
         });
 
         container.innerHTML = '';
@@ -562,15 +583,19 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (catalogCountText) {
-            catalogCountText.innerHTML = `Toplam <strong>${filtered.length}</strong> el emeği ürün listeleniyor`;
+            catalogCountText.innerHTML = `<strong>${filtered.length}</strong> ürün`;
         }
+        document.dispatchEvent(new Event('huzur:products-updated'));
     };
 
     // Render Initial UI immediately from cache/defaults
+    renderStaticRelatedProducts();
     if (collectionGrid) renderProductsToContainer(collectionGrid, 'all');
     if (catalogProductsGrid) {
         const urlParams = new URLSearchParams(window.location.search);
-        const catParam = urlParams.get('cat');
+        const catParam = ['duvar-susu', 'aksesuar-toka', 'tablo-sanat'].includes(urlParams.get('cat')) ? urlParams.get('cat') : null;
+        currentSearchTerm = urlParams.get('q') || '';
+        if (catalogSearchInput) catalogSearchInput.value = currentSearchTerm;
         if (catParam) {
             currentCategoryFilter = catParam;
             const targetTab = document.querySelector(`.catalog-tabs .menu-tab[data-category="${catParam}"]`);
@@ -591,6 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (snapshot.empty) {
                 console.log("Firestore collection is empty, automatically seeding default products...");
                 saveStoredProducts(DEFAULT_PRODUCTS);
+                renderStaticRelatedProducts();
                 DEFAULT_PRODUCTS.forEach((item) => {
                     db.collection("products").doc(item.id).set({
                         ...item,
@@ -609,6 +635,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (cloudProducts.length > 0) {
                     cloudProducts.sort((a, b) => (a.order || 99) - (b.order || 99));
                     saveStoredProducts(cloudProducts);
+                    renderStaticRelatedProducts();
+                    document.dispatchEvent(new Event('huzur:products-updated'));
                     if (collectionGrid) renderProductsToContainer(collectionGrid, currentCategoryFilter);
                     if (catalogProductsGrid) renderProductsToContainer(catalogProductsGrid, currentCategoryFilter, currentSearchTerm);
                     renderAdminPanelProducts();
@@ -637,6 +665,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Search Input Listener
+    if (productSort) {
+        productSort.addEventListener('change', () => {
+            renderProductsToContainer(catalogProductsGrid || collectionGrid, currentCategoryFilter, currentSearchTerm);
+        });
+    }
     if (catalogSearchInput) {
         catalogSearchInput.addEventListener('input', (e) => {
             currentSearchTerm = e.target.value.trim();
@@ -652,6 +685,7 @@ document.addEventListener('DOMContentLoaded', () => {
             currentCategoryFilter = 'all';
             document.querySelectorAll('.catalog-tabs .menu-tab').forEach((t, i) => {
                 t.classList.toggle('active', i === 0);
+                t.setAttribute('aria-pressed', i === 0);
             });
             renderProductsToContainer(catalogProductsGrid, 'all', '');
         });
@@ -727,6 +761,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const waMsg = encodeURIComponent(`Merhaba, ${product.title} (${product.price || ''}) hakkında sipariş vermek ve bilgi almak istiyorum.`);
         const dynBtnWa = document.getElementById('dynBtnWa');
         if (dynBtnWa) dynBtnWa.href = `https://wa.me/905337009454?text=${waMsg}`;
+        if (window.HuzurStore) window.HuzurStore.setupDetail(product);
 
         const dynFloatingWa = document.getElementById('dynFloatingWa');
         if (dynFloatingWa) dynFloatingWa.href = `https://wa.me/905337009454?text=${waMsg}`;
@@ -763,7 +798,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const relatedGrid = document.getElementById('dynRelatedGrid');
         if (relatedGrid) {
             relatedGrid.innerHTML = '';
-            const otherProducts = products.filter(p => p.id !== product.id).slice(0, 3);
+            const otherProducts = products.filter(p => p.active !== false && p.id !== product.id).slice(0, 4);
             otherProducts.forEach((p, idx) => {
                 relatedGrid.appendChild(createProductCard(p, idx));
             });
@@ -1226,12 +1261,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const faqItems = document.querySelectorAll('.faq-item');
     faqItems.forEach(item => {
         const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        if (question) question.setAttribute('aria-expanded', item.classList.contains('active'));
+        if (answer) answer.inert = !item.classList.contains('active');
         if (question) {
             question.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
-                faqItems.forEach(i => i.classList.remove('active'));
+                faqItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-question')?.setAttribute('aria-expanded', 'false');
+                    const otherAnswer = i.querySelector('.faq-answer');
+                    if (otherAnswer) otherAnswer.inert = true;
+                });
                 if (!isActive) {
                     item.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
+                    if (answer) answer.inert = false;
                 }
             });
         }
