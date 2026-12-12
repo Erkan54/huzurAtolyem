@@ -68,7 +68,7 @@
         const total = entries.reduce((sum, item) => sum + priceValue(item.product.price) * item.quantity, 0);
         dialog.querySelector('.cart-summary').hidden = !entries.length;
         dialog.querySelector('[data-bag-total]').textContent = money.format(total);
-        const message = ['Merhaba, aşağıdaki ürünler için sipariş talebi oluşturmak istiyorum:', '', ...entries.map(({ product, quantity }) => `${quantity} × ${product.title} — ${money.format(priceValue(product.price) * quantity)}`), '', `Ürünler toplamı: ${money.format(total)}`, 'Stok, kargo ücreti, teslimat ve ödeme bilgilerini paylaşabilir misiniz?'].join('\n');
+        const message = ['Merhaba, aşağıdaki ürünler için sipariş talebi oluşturmak istiyorum:', '', ...entries.map(({ product, quantity }) => `${quantity} × ${product.title} [${productCode(product)}] — ${money.format(priceValue(product.price) * quantity)}`), '', `Ürünler toplamı: ${money.format(total)}`, 'Stok, kargo ücreti, teslimat ve ödeme bilgilerini paylaşabilir misiniz?'].join('\n');
         dialog.querySelector('.cart-checkout').href = `https://wa.me/905337009454?text=${encodeURIComponent(message)}`;
         if (focusAction) {
             const target = Array.from(dialog.querySelectorAll('[data-bag-action]')).find(el => el.dataset.id === focusAction.id && el.dataset.bagAction === focusAction.action && !el.disabled);
@@ -99,6 +99,15 @@
     function setupDetail(product) {
         const actions = document.querySelector('.product-actions-group');
         if (!actions || !product) return;
+        let number = document.querySelector('.product-info-col .product-number');
+        if (!number) {
+            number = document.createElement('span');
+            number.className = 'product-number';
+            document.querySelector('.product-main-title')?.before(number);
+        }
+        number.textContent = `Ürün No: ${productCode(product)}`;
+        const price = document.querySelector('.product-info-col .current-price');
+        if (price) price.textContent = product.price || 'Fiyat Sorunuz';
         let button = document.querySelector('.detail-cart-action');
         if (priceValue(product.price) === null || product.active === false) {
             if (button) button.remove();

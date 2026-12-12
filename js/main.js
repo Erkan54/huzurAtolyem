@@ -149,18 +149,414 @@ const DEFAULT_PRODUCTS = [
     }
 ];
 
+// Each model has a fixed number; alternate views share the same product and price.
+DEFAULT_PRODUCTS.forEach((product, index) => { product.productNumber = index + 1; });
+const NEW_PRODUCTS = [
+    {
+        "id": "prod-7",
+        "productNumber": 7,
+        "title": "Örgü Kenarlı Rattan Tepsi",
+        "desc": "Çapraz örgü merkezli, açık renk yuvarlak rattan tepsi.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 22.53.20.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 22.53.20.jpeg",
+            "./WhatsApp Image 2026-12-10 at 22.51.23.jpeg"
+        ],
+        "alt": "Örgü Kenarlı Rattan Tepsi",
+        "pageUrl": "urun.html?id=prod-7",
+        "active": true,
+        "order": 7
+    },
+    {
+        "id": "prod-8",
+        "productNumber": 8,
+        "title": "Rattan Kitap Ayracı",
+        "desc": "Düğüm desenli el yapımı rattan kitap ayracı.",
+        "price": "Fiyat Sorunuz",
+        "category": "aksesuar-toka",
+        "categoryName": "Rattan Aksesuar & Toka",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 22.53.26.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 22.53.26.jpeg",
+            "./WhatsApp Image 2026-12-10 at 22.53.25.jpeg"
+        ],
+        "alt": "Rattan Kitap Ayracı",
+        "pageUrl": "urun.html?id=prod-8",
+        "active": true,
+        "order": 8
+    },
+    {
+        "id": "prod-9",
+        "productNumber": 9,
+        "title": "Çiçekli ve Fiyonklu Kapı Süsü",
+        "desc": "Çiçekler ve jüt fiyonkla süslenmiş halka kapı dekoru.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 22.56.59.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 22.56.59.jpeg"
+        ],
+        "alt": "Çiçekli ve Fiyonklu Kapı Süsü",
+        "pageUrl": "urun.html?id=prod-9",
+        "active": true,
+        "order": 9
+    },
+    {
+        "id": "prod-10",
+        "productNumber": 10,
+        "title": "Dalgalı Halka Rattan Süs",
+        "desc": "Dalgalı örgü kenarlı, sade halka biçiminde dekoratif süs.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 22.59.15.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 22.59.15.jpeg"
+        ],
+        "alt": "Dalgalı Halka Rattan Süs",
+        "pageUrl": "urun.html?id=prod-10",
+        "active": true,
+        "order": 10
+    },
+    {
+        "id": "prod-11",
+        "productNumber": 11,
+        "title": "Renkli Çiçekli Kapı Süsü",
+        "desc": "Renkli çiçek detayları ve kırmızı fiyonklu kapı süsü.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.00.04.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.00.04.jpeg"
+        ],
+        "alt": "Renkli Çiçekli Kapı Süsü",
+        "pageUrl": "urun.html?id=prod-11",
+        "active": true,
+        "order": 11
+    },
+    {
+        "id": "prod-12",
+        "productNumber": 12,
+        "title": "Amigurumi Çift Anahtarlık",
+        "desc": "Örgü kız ve erkek figürlü el emeği anahtarlıklar.",
+        "price": "Fiyat Sorunuz",
+        "category": "aksesuar-toka",
+        "categoryName": "Rattan Aksesuar & Toka",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.00.58.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.00.58.jpeg"
+        ],
+        "alt": "Amigurumi Çift Anahtarlık",
+        "pageUrl": "urun.html?id=prod-12",
+        "active": true,
+        "order": 12
+    },
+    {
+        "id": "prod-13",
+        "productNumber": 13,
+        "title": "Rattan El Aynası",
+        "desc": "Örgü saplı, yuvarlak rattan çerçeveli el aynası.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.02.09.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.02.09.jpeg",
+            "./WhatsApp Image 2026-12-10 at 23.14.34.jpeg"
+        ],
+        "alt": "Rattan El Aynası",
+        "pageUrl": "urun.html?id=prod-13",
+        "active": true,
+        "order": 13
+    },
+    {
+        "id": "prod-14",
+        "productNumber": 14,
+        "title": "Düğüm Desenli Rattan Tepsi",
+        "desc": "Birbirine geçen düğüm desenleriyle süslenmiş yuvarlak rattan tepsi.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.03.46.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.03.46.jpeg"
+        ],
+        "alt": "Düğüm Desenli Rattan Tepsi",
+        "pageUrl": "urun.html?id=prod-14",
+        "active": true,
+        "order": 14
+    },
+    {
+        "id": "prod-15",
+        "productNumber": 15,
+        "title": "Koyu Renk Rattan Tepsi",
+        "desc": "Koyu renk örgü kenarlı, ışın desenli yuvarlak rattan tepsi.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.05.52.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.05.52.jpeg"
+        ],
+        "alt": "Koyu Renk Rattan Tepsi",
+        "pageUrl": "urun.html?id=prod-15",
+        "active": true,
+        "order": 15
+    },
+    {
+        "id": "prod-16",
+        "productNumber": 16,
+        "title": "Kulplu Rattan Sepetler",
+        "desc": "Farklı boylarda kulplu, el örgüsü dekoratif sepetler.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.06.52.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.06.52.jpeg"
+        ],
+        "alt": "Kulplu Rattan Sepetler",
+        "pageUrl": "urun.html?id=prod-16",
+        "active": true,
+        "order": 16
+    },
+    {
+        "id": "prod-17",
+        "productNumber": 17,
+        "title": "Çiçek Kenarlı Rattan Supla",
+        "desc": "Çiçek biçimli kenarı ve sık örgü merkeziyle dekoratif supla.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.10.11.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.10.11.jpeg"
+        ],
+        "alt": "Çiçek Kenarlı Rattan Supla",
+        "pageUrl": "urun.html?id=prod-17",
+        "active": true,
+        "order": 17
+    },
+    {
+        "id": "prod-18",
+        "productNumber": 18,
+        "title": "Rattan Düğüm Aksesuarları",
+        "desc": "Yuvarlak düğüm motifli el yapımı rattan aksesuarlar.",
+        "price": "Fiyat Sorunuz",
+        "category": "aksesuar-toka",
+        "categoryName": "Rattan Aksesuar & Toka",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.10.55.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.10.55.jpeg"
+        ],
+        "alt": "Rattan Düğüm Aksesuarları",
+        "pageUrl": "urun.html?id=prod-18",
+        "active": true,
+        "order": 18
+    },
+    {
+        "id": "prod-19",
+        "productNumber": 19,
+        "title": "Işın Desenli Rattan Tepsi",
+        "desc": "Ortası örgülü, ışın desenli yuvarlak rattan tepsi.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.11.44.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.11.44.jpeg"
+        ],
+        "alt": "Işın Desenli Rattan Tepsi",
+        "pageUrl": "urun.html?id=prod-19",
+        "active": true,
+        "order": 19
+    },
+    {
+        "id": "prod-20",
+        "productNumber": 20,
+        "title": "Rattan Kelebek Duvar Süsü",
+        "desc": "Kelebek biçimli, el yapımı rattan duvar dekoru.",
+        "price": "Fiyat Sorunuz",
+        "category": "duvar-susu",
+        "categoryName": "Rattan Duvar Süsü",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.12.13.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.12.13.jpeg"
+        ],
+        "alt": "Rattan Kelebek Duvar Süsü",
+        "pageUrl": "urun.html?id=prod-20",
+        "active": true,
+        "order": 20
+    },
+    {
+        "id": "prod-21",
+        "productNumber": 21,
+        "title": "Düğüm Motifli Rattan Anahtarlık",
+        "desc": "Metal halkalı, düğüm motifli rattan anahtarlık.",
+        "price": "Fiyat Sorunuz",
+        "category": "aksesuar-toka",
+        "categoryName": "Rattan Aksesuar & Toka",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.12.41.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.12.41.jpeg"
+        ],
+        "alt": "Düğüm Motifli Rattan Anahtarlık",
+        "pageUrl": "urun.html?id=prod-21",
+        "active": true,
+        "order": 21
+    },
+    {
+        "id": "prod-22",
+        "productNumber": 22,
+        "title": "Geçme Desenli Rattan Tepsi",
+        "desc": "Yuvarlak çerçevede geçmeli rattan motifli tepsi.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.15.11.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.15.11.jpeg"
+        ],
+        "alt": "Geçme Desenli Rattan Tepsi",
+        "pageUrl": "urun.html?id=prod-22",
+        "active": true,
+        "order": 22
+    },
+    {
+        "id": "prod-23",
+        "productNumber": 23,
+        "title": "Çiçek Çerçeveli Rattan Ayna",
+        "desc": "Geniş çiçek yaprakları biçiminde rattan çerçeveli ayna.",
+        "price": "Fiyat Sorunuz",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor",
+        "badge": "Yeni Ürün",
+        "badgeClass": "new",
+        "image": "./WhatsApp Image 2026-12-10 at 23.17.06.jpeg",
+        "images": [
+            "./WhatsApp Image 2026-12-10 at 23.17.06.jpeg"
+        ],
+        "alt": "Çiçek Çerçeveli Rattan Ayna",
+        "pageUrl": "urun.html?id=prod-23",
+        "active": true,
+        "order": 23
+    }
+];
+DEFAULT_PRODUCTS.push(...NEW_PRODUCTS);
+const productCode = product => product.productNumber
+    ? `HA-${String(product.productNumber).padStart(3, '0')}` : product.id;
+const productImages = product => [...new Set([product.image, ...(product.images || [])].filter(Boolean))];
+const deletedProductIds = () => {
+    try { return JSON.parse(localStorage.getItem('huzur_deleted_products') || '[]'); }
+    catch { return []; }
+};
+// Correct the initial photo labels in older caches without replacing moderator edits or prices.
+const LEGACY_TRAY_DETAILS = {
+    "prod-7": {
+        "title": "Örgü Kenarlı Rattan Supla",
+        "desc": "Çapraz örgü merkezli, açık renk yuvarlak rattan supla.",
+        "alt": "Örgü Kenarlı Rattan Supla",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor"
+    },
+    "prod-14": {
+        "title": "Düğüm Desenli Rattan Pano",
+        "desc": "Halka içinde birbirine geçen düğüm desenli rattan dekor.",
+        "alt": "Düğüm Desenli Rattan Pano",
+        "category": "duvar-susu",
+        "categoryName": "Rattan Duvar Süsü"
+    },
+    "prod-15": {
+        "title": "Koyu Renk Rattan Supla",
+        "desc": "Koyu renk örgü kenarlı, ışın desenli yuvarlak supla.",
+        "alt": "Koyu Renk Rattan Supla",
+        "category": "bohem-sus",
+        "categoryName": "Bohem Süsler & Dekor"
+    },
+    "prod-19": {
+        "title": "Işın Desenli Rattan Pano",
+        "desc": "Ortası örgülü, ışın desenli yuvarlak rattan dekor.",
+        "alt": "Işın Desenli Rattan Pano",
+        "category": "duvar-susu",
+        "categoryName": "Rattan Duvar Süsü"
+    },
+    "prod-22": {
+        "title": "Geçme Desenli Rattan Pano",
+        "desc": "Yuvarlak çerçevede geçmeli rattan motifli duvar dekoru.",
+        "alt": "Geçme Desenli Rattan Pano",
+        "category": "duvar-susu",
+        "categoryName": "Rattan Duvar Süsü"
+    }
+};
+const mergeCatalogProducts = products => {
+    const deleted = new Set(deletedProductIds());
+    const defaults = new Map(DEFAULT_PRODUCTS.map(product => [product.id, product]));
+    const result = products.map(product => {
+        const standard = defaults.get(product.id);
+        const merged = { ...standard, ...product };
+        const legacy = LEGACY_TRAY_DETAILS[product.id];
+        if (legacy && standard) {
+            Object.keys(legacy).forEach(key => {
+                if (merged[key] === legacy[key]) merged[key] = standard[key];
+            });
+        }
+        return merged;
+    });
+    const ids = new Set(result.map(product => product.id));
+    // Older caches and cloud collections still contain only the original six models.
+    NEW_PRODUCTS.forEach(product => { if (!ids.has(product.id)) result.push({ ...product }); });
+    return result.filter(product => !deleted.has(product.id) && !product.catalogDeleted);
+};
+
 // Helper to read local products safely
 const getStoredProducts = () => {
     try {
         const stored = localStorage.getItem('huzur_custom_products');
         if (stored) {
             const parsed = JSON.parse(stored);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed) && parsed.length > 0) return mergeCatalogProducts(parsed);
         }
     } catch (e) {
         console.error('Error reading localStorage products:', e);
     }
-    return DEFAULT_PRODUCTS;
+    return mergeCatalogProducts(DEFAULT_PRODUCTS);
 };
 
 // Helper to save local products safely
@@ -507,7 +903,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? `<span class="price-ask">Fiyat için iletişime geçin</span>`
             : `<span class="product-price">${window.HuzurStore.money.format(amount)}</span>`;
 
-        const waMessage = encodeURIComponent(`Merhaba, ${prod.title} ${!isPriceAsk ? `(${prod.price})` : ''} hakkında bilgi ve sipariş detaylarını almak istiyorum.`);
+        const waMessage = encodeURIComponent(`Merhaba, ${prod.title} [${productCode(prod)}] ${!isPriceAsk ? `(${prod.price})` : ''} hakkında bilgi ve sipariş detaylarını almak istiyorum.`);
         const detailLink = safe(prod.pageUrl || `urun.html?id=${encodeURIComponent(prod.id)}`);
 
         card.innerHTML = `
@@ -520,6 +916,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </a>
             <div class="product-info">
                 <div>
+                    <span class="product-number">Ürün No: ${safe(productCode(prod))}</span>
                     <span class="product-category-label">${safe(prod.categoryName || 'El emeği tasarım')}</span>
                     <h3 class="product-title"><a href="${detailLink}">${safe(prod.title)}</a></h3>
                 </div>
@@ -554,7 +951,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const matchesCat = (category === 'all' || p.category === category);
             const normalize = value => String(value || '').toLocaleLowerCase('tr-TR');
             const matchesSearch = !searchQuery ||
-                [p.title, p.desc, p.categoryName].some(value => normalize(value).includes(normalize(searchQuery)));
+                [p.title, p.desc, p.categoryName, productCode(p), String(p.productNumber || "")].some(value => normalize(value).includes(normalize(searchQuery)));
             return p.active !== false && matchesCat && matchesSearch;
         });
 
@@ -593,7 +990,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (collectionGrid) renderProductsToContainer(collectionGrid, 'all');
     if (catalogProductsGrid) {
         const urlParams = new URLSearchParams(window.location.search);
-        const catParam = ['duvar-susu', 'aksesuar-toka', 'tablo-sanat'].includes(urlParams.get('cat')) ? urlParams.get('cat') : null;
+        const catParam = ['duvar-susu', 'aksesuar-toka', 'tablo-sanat', 'bohem-sus'].includes(urlParams.get('cat')) ? urlParams.get('cat') : null;
         currentSearchTerm = urlParams.get('q') || '';
         if (catalogSearchInput) catalogSearchInput.value = currentSearchTerm;
         if (catParam) {
@@ -634,7 +1031,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (cloudProducts.length > 0) {
                     cloudProducts.sort((a, b) => (a.order || 99) - (b.order || 99));
-                    saveStoredProducts(cloudProducts);
+                    // Keep cloud tombstones so deleted bundled products stay deleted on every device.
+                    const deleted = new Set(deletedProductIds());
+                    cloudProducts.filter(product => product.catalogDeleted).forEach(product => deleted.add(product.id));
+                    try { localStorage.setItem('huzur_deleted_products', JSON.stringify([...deleted])); } catch { /* Storage unavailable. */ }
+                    saveStoredProducts(mergeCatalogProducts(cloudProducts));
                     renderStaticRelatedProducts();
                     document.dispatchEvent(new Event('huzur:products-updated'));
                     if (collectionGrid) renderProductsToContainer(collectionGrid, currentCategoryFilter);
@@ -729,6 +1130,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const dynTitle = document.getElementById('dynProductTitle');
         if (dynTitle) dynTitle.textContent = product.title;
+        const dynNumber = document.getElementById('dynProductNumber');
+        if (dynNumber) dynNumber.textContent = `Ürün No: ${productCode(product)}`;
 
         const dynDesc = document.getElementById('dynProductDesc');
         if (dynDesc) dynDesc.textContent = product.desc || '';
@@ -753,12 +1156,37 @@ document.addEventListener('DOMContentLoaded', () => {
             dynImg.alt = product.alt || product.title;
         }
 
+        const gallery = document.getElementById('dynProductGallery');
+        if (gallery && dynImg) {
+            const images = productImages(product);
+            gallery.replaceChildren();
+            gallery.hidden = images.length < 2;
+            images.forEach((src, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'product-gallery-thumb';
+                button.setAttribute('aria-label', `${product.title}, fotoğraf ${index + 1}`);
+                button.setAttribute('aria-pressed', String(index === 0));
+                const image = document.createElement('img');
+                image.src = src;
+                image.alt = `${product.title} — ${index + 1}`;
+                image.loading = 'lazy';
+                button.appendChild(image);
+                button.addEventListener('click', () => {
+                    dynImg.src = src;
+                    dynImg.alt = image.alt;
+                    gallery.querySelectorAll('button').forEach(thumb => thumb.setAttribute('aria-pressed', String(thumb === button)));
+                });
+                gallery.appendChild(button);
+            });
+        }
+
         const dynCat = document.getElementById('dynProductCat');
         if (dynCat) {
             dynCat.textContent = product.categoryName || 'Doğal Rattan & Bohem Tasarım';
         }
 
-        const waMsg = encodeURIComponent(`Merhaba, ${product.title} (${product.price || ''}) hakkında sipariş vermek ve bilgi almak istiyorum.`);
+        const waMsg = encodeURIComponent(`Merhaba, ${product.title} [${productCode(product)}] (${product.price || ''}) hakkında sipariş vermek ve bilgi almak istiyorum.`);
         const dynBtnWa = document.getElementById('dynBtnWa');
         if (dynBtnWa) dynBtnWa.href = `https://wa.me/905337009454?text=${waMsg}`;
         if (window.HuzurStore) window.HuzurStore.setupDetail(product);
@@ -773,9 +1201,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 "@context": "https://schema.org/",
                 "@type": "Product",
                 "name": product.title,
-                "image": [product.image ? new URL(product.image, window.location.href).href : ''],
+                "image": productImages(product).map(src => new URL(src, window.location.href).href),
                 "description": product.desc || product.title,
-                "sku": "HA-" + (product.id || 'PROD'),
+                "sku": productCode(product),
                 "brand": {
                     "@type": "Brand",
                     "name": "Huzur Atölyem"
@@ -784,13 +1212,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     "@type": "Offer",
                     "url": window.location.href,
                     "priceCurrency": "TRY",
-                    "price": product.price ? product.price.replace(/[^0-9]/g, '') || "150.00" : "150.00",
                     "availability": "https://schema.org/InStock",
                     "itemCondition": "https://schema.org/NewCondition"
                 },
                 "material": "%100 Doğal Rattan",
                 "countryOfOrigin": "TR"
             };
+            const amount = window.HuzurStore.priceValue(product.price);
+            if (amount === null) delete schemaData.offers;
+            else schemaData.offers.price = amount;
             schemaEl.textContent = JSON.stringify(schemaData, null, 2);
         }
 
@@ -841,7 +1271,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sitemapCodePreview = document.getElementById('sitemap-code-preview');
     const btnCopySitemapXml = document.getElementById('btn-copy-sitemap-xml');
 
-    const ADMIN_PASSWORD = 'feyzam9498';
+    const ADMIN_PASSWORD = '949806';
 
     const openAuthModal = () => {
         if (sessionStorage.getItem('huzur_admin_logged') === 'true') {
@@ -894,9 +1324,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    if (window.location.hash === '#admin') {
-        openAuthModal();
-    }
+
 
     // Generate Full Sitemap XML
     const generateSitemapXML = () => {
@@ -1001,7 +1429,9 @@ document.addEventListener('DOMContentLoaded', () => {
             item.innerHTML = `
                 <img src="${prod.image}" alt="${prod.title}" class="admin-prod-thumb" onerror="this.src='./foto_1.png'">
                 <div class="admin-prod-details">
-                    <h5 class="admin-prod-title">${prod.title}</h5>
+                    <span class="product-number">Ürün No: ${window.HuzurStore.escapeHTML(productCode(prod))}</span>
+                    <h5 class="admin-prod-title">${window.HuzurStore.escapeHTML(prod.title)}</h5>
+                    <span class="admin-photo-count">${productImages(prod).length} fotoğraf</span>
                     <div class="admin-prod-price">${prod.price} <span class="admin-prod-cat-tag">(${prod.categoryName || prod.category})</span></div>
                     <a href="${pageLink}" target="_blank" class="admin-view-page-link">Sayfayı Gör ↗</a>
                 </div>
@@ -1026,8 +1456,12 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', () => {
                 const id = btn.getAttribute('data-id');
                 if (confirm('Bu ürünü veritabanından silmek istediğinize emin misiniz?')) {
+                    const deleted = new Set(deletedProductIds());
+                    deleted.add(id);
+                    try { localStorage.setItem('huzur_deleted_products', JSON.stringify([...deleted])); } catch { /* Storage unavailable. */ }
                     if (db) {
-                        db.collection("products").doc(id).delete().catch(err => console.error("Firestore delete err:", err));
+                        db.collection("products").doc(id).set({ catalogDeleted: true, active: false }, { merge: true })
+                            .catch(err => console.error("Firestore delete err:", err));
                     }
                     let products = getStoredProducts();
                     products = products.filter(p => p.id !== id);
@@ -1098,7 +1532,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Open Edit Product Form
     const openEditProductForm = (product) => {
-        if (adminFormTitle) adminFormTitle.textContent = 'Ürünü Düzenle';
+        if (adminFormTitle) adminFormTitle.textContent = `${productCode(product)} — Ürünü Düzenle`;
         if (prodEditId) prodEditId.value = product.id;
         if (prodTitleInput) prodTitleInput.value = product.title || '';
         if (prodPriceInput) prodPriceInput.value = product.price || '';
@@ -1161,7 +1595,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     badge,
                     badgeClass: badge.toLowerCase().includes('yeni') ? 'new' : '',
                     desc,
-                    image
+                    image,
+                    images: [...new Set([image, ...productImages(products[index])])]
                 };
 
                 if (index !== -1) {
@@ -1169,13 +1604,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (db) {
-                    db.collection("products").doc(editId).update(updatedItem).catch(err => console.error("Firestore update err:", err));
+                    db.collection("products").doc(editId).set(updatedItem, { merge: true }).catch(err => console.error("Firestore update err:", err));
                 }
             } else {
                 const newId = 'prod-' + Date.now();
                 const newSlug = slugify(title);
                 const newProduct = {
                     id: newId,
+                    productNumber: Math.max(23, ...products.map(product => product.productNumber || 0)) + 1,
                     title,
                     price,
                     category,
@@ -1216,6 +1652,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnResetProducts.addEventListener('click', () => {
             if (confirm('Tüm ürünleri varsayılan orijinal ürünlere sıfırlamak istediğinize emin misiniz?')) {
                 localStorage.removeItem('huzur_custom_products');
+                localStorage.removeItem('huzur_deleted_products');
                 saveStoredProducts(DEFAULT_PRODUCTS);
                 if (db) {
                     DEFAULT_PRODUCTS.forEach((item) => {
@@ -1253,6 +1690,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 generateSitemapXML();
             }
         });
+    });
+
+    if (window.location.hash === '#admin') openAuthModal();
+    window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#admin') openAuthModal();
     });
 
     // =========================================================================

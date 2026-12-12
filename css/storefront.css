@@ -72,7 +72,8 @@ html { scroll-padding-top: calc(var(--navbar-height) + 16px); }
 .product-card { min-width: 0; border: 1px solid var(--shop-line); border-radius: 6px; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
 .product-card:hover { transform: none; border-color: #c7c5ba; box-shadow: 0 6px 20px #302c2709; }
 .product-image-wrap { height: auto; aspect-ratio: 1 / 1; background: #f5f4f0; }
-.product-image-wrap img { display: block; object-fit: cover; }
+.product-image-wrap img { display: block; object-fit: cover; object-position: center; padding: 0; }
+.product-card:hover .product-image-wrap img { transform: scale(1.04); }
 .product-badge { top: 12px; left: 12px; border-radius: 3px; padding: 4px 9px; font-size: .6875rem; letter-spacing: .3px; text-transform: none; border: 0; box-shadow: none; backdrop-filter: none; }
 .product-badge.new { background: var(--shop-green); }
 .product-info { text-align: left; padding: 16px; gap: 16px; }
@@ -258,3 +259,15 @@ body:has(.store-cart-dialog[open]) { overflow: hidden; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Stable references for pricing and alternate views of the same model. */
+.product-number { display: block; color: var(--shop-green); font: 600 .75rem var(--font-body); letter-spacing: .4px; margin-bottom: 6px; }
+.admin-photo-count { display: block; color: #706b63; font-size: .75rem; margin: 4px 0; }
+.product-gallery-thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.product-gallery-thumbs[hidden] { display: none; }
+.product-gallery-thumb { background: #f5f4f0; border: 2px solid transparent; border-radius: 4px; padding: 3px; cursor: pointer; width: 76px; height: 86px; }
+.product-gallery-thumb[aria-pressed="true"] { border-color: var(--shop-green); }
+.product-gallery-thumb:focus-visible { outline: 2px solid var(--shop-green); outline-offset: 3px; }
+.product-gallery-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.product-gallery-col .main-image-wrap img { object-fit: cover; object-position: center; padding: 0; }
+.product-gallery-col:hover img { transform: scale(1.04); }

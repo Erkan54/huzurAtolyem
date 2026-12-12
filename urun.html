@@ -93,11 +93,13 @@
                         <span class="product-badge" id="dynProductBadge">El Emeği</span>
                         <img src="./foto_1.png" alt="Rattan Ürün Detayı" id="dynProductImg">
                     </div>
+                    <div id="dynProductGallery" class="product-gallery-thumbs" aria-label="Ürün fotoğrafları" hidden></div>
                 </div>
 
                 <!-- Info Column -->
                 <div class="product-info-col">
                     <span class="product-subcat" id="dynProductCat">Doğal Rattan & Bohem Tasarım</span>
+                    <span class="product-number" id="dynProductNumber"></span>
                     <h1 class="product-main-title" id="dynProductTitle">Ürün Yükleniyor...</h1>
                     
                     <div class="product-rating-bar">
@@ -227,15 +229,17 @@
     <script src="js/main.js"></script>
     <script src="js/storefront.js"></script>
     <script>
-        // Dynamic Universal Product Page Handler
-        document.addEventListener('DOMContentLoaded', () => {
+        // Re-render when cloud pricing arrives as well as on first load.
+        const refreshProduct = () => {
             const urlParams = new URLSearchParams(window.location.search);
             const prodId = urlParams.get('id') || urlParams.get('slug');
 
             if (typeof window.renderDynamicProductDetail === 'function') {
                 window.renderDynamicProductDetail(prodId);
             }
-        });
+        };
+        document.addEventListener('DOMContentLoaded', refreshProduct);
+        document.addEventListener('huzur:products-updated', refreshProduct);
     </script>
 </body>
 </html>
